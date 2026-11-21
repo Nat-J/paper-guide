@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- Guide draft skeleton. Copy to work/guide.src.html, replace every {{...}}, repeat/delete blocks as the
+     paper needs, then run scripts/build.py. Component markup is documented in reference/components.md. -->
+<html lang="zh-CN" data-guide="{{slug}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{一句话：论文名 + 这份导读讲什么}}">
+<title>{{短名}}｜{{副标题}} · 论文导读</title>
+<script>(()=>{let t;try{t=localStorage.getItem(document.documentElement.dataset.guide+'-theme')}catch{}document.documentElement.dataset.theme=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light'})();</script>
+<!--GUIDE_CSS-->
+<style>/* paper-specific styles only (custom diagrams, labs). Use the design tokens: var(--green) var(--amber) var(--formula-blue) ... */</style>
+</head><body id="top"><svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><marker id="i-arrow" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="9" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9Z"/></marker></defs></svg><a class="skip-link" href="#map">跳到论文正文</a><div class="top-progress" aria-hidden="true"></div>
+
+<header class="masthead"><span class="brand">{{FIELD}} / PAPER GUIDE</span><div class="actions"><a href="{{project url}}" target="_blank" rel="noopener">项目主页 ↗</a><a href="{{paper pdf url}}" target="_blank" rel="noopener">论文 PDF ↗</a><button class="print-btn" id="print">打印 / PDF</button></div></header>
+
+<div class="page">
+<div class="hero"><div><div class="eyebrow">{{机构 · 机构 / 年份}}</div><h1>{{Short}}<span>{{Name.}}</span></h1><div class="subtitle">{{中文副标题：方法 + 能力，两行以内}}</div><p class="paper-title">{{Full English title}}<br>{{第一作者 等 · arXiv:xxxx.xxxxxvN · 日期}}</p></div>
+<div class="hero-note"><blockquote>{{一句话核心洞见：谁提供什么；谁学会什么}}</blockquote><p>{{两三句：用什么方法，得到什么能力}}</p><div class="tag-row"><span class="tag">{{关键词}}</span><span class="tag">{{关键词}}</span><span class="tag">{{关键词}}</span></div></div></div>
+
+<!-- first-read path: 5–6 questions, each jumping to the chapter that answers it -->
+<div class="route-strip" aria-label="首次阅读路径"><a href="#map"><b>方法做什么</b></a><a href="#method"><b>{{核心机制怎样工作}}</b></a><a href="#experiments"><b>实验验证了什么</b></a><a href="#approach-contrast"><b>和别的路线差在哪</b></a><a href="#limits"><b>还缺哪些能力</b></a><a href="#rethink"><b>还能怎么做</b></a></div>
+
+<div class="layout">
+<nav class="side reading-panel" id="reading-map-panel" aria-labelledby="reading-map-title" hidden><div class="reading-panel-head"><div><div class="eyebrow">READING MAP</div><h2 id="reading-map-title">阅读目录</h2></div><button type="button" class="reading-panel-close" id="reading-map-close" aria-label="收起阅读目录"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><div class="reading-panel-links"><!-- filled automatically from chapters and h3.block-title[id] --></div><div class="reading-panel-footer"><span id="reading-status">阅读进度 0%</span><p>选择章节后自动收起；悬浮按钮可拖动。<br>按 Esc 或点击空白处收起目录。</p></div></nav>
+
+<main><noscript><p class="noscript-note">正文、论文图表与数据可直接阅读。启用 JavaScript 后可使用变量解释、流程切换与视频播放。</p></noscript>
+
+<!-- ===== 00 · overview: what the system is, in the reader's words, before any formula ===== -->
+<section class="section" id="map"><div class="section-head"><span class="section-no">00</span><h2>系统概述：{{一句话说清方法做什么}}</h2></div>
+<p class="lead">{{三四句白话概述。首次出现的术语加粗并当场解释：<strong>策略（Actor）</strong>……}}</p>
+<div class="beginner-phases" aria-label="阶段划分"><div><span class="beginner-phase-label">{{阶段 · 目的}}</span><strong>{{输入 → 输出}}</strong><p>{{一两句}}</p></div><div><span class="beginner-phase-label">{{阶段 · 目的}}</span><strong>{{输入 → 输出}}</strong><p>{{一两句}}</p></div><div><span class="beginner-phase-label">{{阶段 · 目的}}</span><strong>{{输入 → 输出}}</strong><p>{{一两句}}</p></div></div>
+<div class="intro-stats"><div class="stat"><b>{{数字}}</b><span>{{它数的是什么}}</span><p>{{口径说明}}</p></div><div class="stat"><b>{{数字}}</b><span>{{…}}</span><p>{{…}}</p></div><div class="stat"><b>{{数字}}</b><span>{{…}}</span><p>{{…}}</p></div><div class="stat"><b>{{数字}}</b><span>{{…}}</span><p>{{…}}</p></div></div>
+<!-- concept gallery: one drawing per concept the reader must picture (objects, coordinate frames, data shapes). 3–6 tabs -->
+<div class="concept-gallery" data-tabs><div class="gallery-head"><strong>{{概念图解：这几个词分别指什么}}</strong><span>概念示意 · 非真实数据</span></div>
+<div class="concept-tabs" role="group" aria-label="选择概念"><button data-tab="concept-a" aria-pressed="true">{{概念 A}}</button><button data-tab="concept-b">{{概念 B}}</button><button data-tab="concept-c">{{概念 C}}</button></div>
+<div class="concept-panel" id="concept-a"><figure class="concept-figure"><svg viewBox="0 0 480 260" role="img" aria-label="{{这张图画了什么}}"><rect x="35" y="30" width="410" height="200" rx="12" class="i-ghost"/><rect x="90" y="118" width="220" height="26" rx="4" class="i-blue"/><rect x="310" y="92" width="96" height="78" rx="6" class="i-gold"/><circle cx="192" cy="131" r="6" class="f-orange"/><path d="M192 112V96H130" class="i-line"/><text x="98" y="92" class="i-text">①</text><text x="380" y="80" class="i-text">②</text></svg><figcaption><span>① {{图中标注 1}}</span><span>② {{图中标注 2}}</span></figcaption></figure>
+<div class="concept-text"><h4>{{概念 A：一句话定义}}</h4><dl class="kv"><dt>表示什么</dt><dd>{{…}}</dd><dt>从哪里来</dt><dd>{{…}}</dd><dt>传到哪里</dt><dd>{{…}}</dd></dl><p class="concept-note">{{最容易和它混淆的东西}}</p><p class="source"><a href="{{pdf url}}#page={{p}}" target="_blank" rel="noopener">{{论文依据 ↗}}</a></p></div></div>
+<div class="concept-panel" id="concept-b" hidden><figure class="concept-figure"><svg viewBox="0 0 480 260" role="img" aria-label="{{…}}"><rect x="35" y="30" width="410" height="200" rx="12" class="i-ghost"/></svg><figcaption><span>{{…}}</span></figcaption></figure><div class="concept-text"><h4>{{概念 B}}</h4><dl class="kv"><dt>表示什么</dt><dd>{{…}}</dd><dt>从哪里来</dt><dd>{{…}}</dd><dt>传到哪里</dt><dd>{{…}}</dd></dl></div></div>
+<div class="concept-panel" id="concept-c" hidden><figure class="concept-figure"><svg viewBox="0 0 480 260" role="img" aria-label="{{…}}"><rect x="35" y="30" width="410" height="200" rx="12" class="i-ghost"/></svg><figcaption><span>{{…}}</span></figcaption></figure><div class="concept-text"><h4>{{概念 C}}</h4><dl class="kv"><dt>表示什么</dt><dd>{{…}}</dd><dt>从哪里来</dt><dd>{{…}}</dd><dt>传到哪里</dt><dd>{{…}}</dd></dl></div></div>
+</div>
+<div class="callout green"><p><strong>{{最容易被误读的主张，准确说法。}}</strong>{{它成立的前提 / 仍然需要什么}}</p></div>
+<p class="evidence-reading">依据标记：论文 {{vN}} 的实验结果、固定版本的代码细节、导读补充的分析，三者分别注明。</p>
+
+<!-- redrawn system diagram: every node and edge is hoverable. Geometry rules in reference/components.md -->
+<figure class="system-pipeline" id="system-pipeline"><div class="sys-heading"><div><span class="note-label">FULL SYSTEM PIPELINE · 导读重绘</span><h3 id="system-pipeline-title">{{完整系统架构：阶段 A、阶段 B 与阶段 C}}</h3></div><a href="#method">展开核心机制 ↓</a></div>
+<p class="sys-intro">{{蓝色：…。绿色：…。紫色：…。}}</p><p class="variable-hint sys-intro">悬停或点按符号、连线可查定义与数据去向；Tab 选中，Esc 关闭。</p>
+<div class="sys-legend"><span><i class="sys-blue"></i>{{阶段 A}}</span><span><i class="sys-green"></i>{{阶段 B}}</span><span><i class="sys-purple"></i>{{阶段 C}}</span></div>
+<div class="sys-scroll" tabindex="0" role="region" aria-label="系统流程图；窄屏可左右滚动">
+<svg viewBox="0 0 1140 260" class="sys-svg" role="group" aria-label="{{一段话描述整个流程，供读屏使用}}">
+<defs><marker id="sys-arrow-blue" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" class="sys-fill-blue"/></marker><marker id="sys-arrow-green" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" class="sys-fill-green"/></marker><marker id="sys-arrow-purple" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" class="sys-fill-purple"/></marker></defs>
+<rect x="15" y="15" width="1110" height="230" rx="13" class="sys-lane-blue"/><text x="38" y="48" class="sys-lane-title sys-text-blue">A · {{泳道标题}}</text>
+<g class="sys-node"><rect data-pipeline-node="input" x="35" y="83" width="220" height="133" rx="9"/><text x="52" y="111" class="sys-kicker">输入</text><text x="52" y="140" class="sys-title">{{节点名}}</text><text x="52" y="166" class="sys-copy">{{一行说明}}</text></g>
+<g class="sys-route" data-pipeline-edge="input-model" data-tone="blue"><path d="M255 149H358" class="sys-edge-blue"/><path d="M255 149H358" class="sys-route-hit"/></g>
+<text x="272" y="139" class="sys-label sys-route-label sys-text-blue" data-edge-label="input-model">{{传什么}} <tspan class="variable-term" data-variable-key="example_var">{{x}}</tspan></text>
+<g class="sys-policy"><rect data-pipeline-node="model" x="360" y="83" width="260" height="133" rx="10"/><text x="377" y="111" class="sys-kicker">{{核心模块}}</text><text x="377" y="140" class="sys-title">{{节点名}}</text><text x="377" y="166" class="sys-copy">{{一行说明}}</text></g>
+</svg></div></figure>
+
+<details class="details"><summary>对照论文 Figure {{N}}：{{图题}}</summary><figure class="plain-figure"><button class="figure-button" type="button" data-zoom aria-label="放大图 {{N}}"><img loading="lazy" decoding="async" src="figs/fig{{N}}.jpg" alt="论文图 {{N}}：{{一句话读图结论}}"></button><figcaption><span class="figure-kicker">PAPER FIGURE {{N}} · 点击原图可放大</span><br><strong>{{一句话读图结论。}}</strong>{{该看图里的哪一部分}} <a href="{{pdf url}}#page={{p}}" target="_blank" rel="noopener">原文 ↗</a></figcaption></figure></details>
+<p class="source">依据：<a href="{{pdf url}}#page={{p}}" target="_blank" rel="noopener">论文 {{vN}} · §{{节号}} ↗</a></p>
+</section>
+
+<!-- ===== 01 · problem: why it is hard, what earlier approaches do ===== -->
+<section class="section" id="problem"><div class="section-head"><span class="section-no">01</span><h2>问题定义：{{难点 A、难点 B 与难点 C}}</h2></div>
+<p class="lead">{{用一个具体场景引出难点}}</p>
+<div class="grid-3"><article class="card"><span class="note-label">困难 A</span><h3>{{…}}</h3><p>{{…}}</p></article><article class="card"><span class="note-label">困难 B</span><h3>{{…}}</h3><p>{{…}}</p></article><article class="card"><span class="note-label">困难 C</span><h3>{{…}}</h3><p>{{…}}</p></article></div>
+<!-- every "difficulty" gets a drawing, not only a card of text -->
+<figure class="illus"><svg viewBox="0 0 850 220" role="img" aria-label="{{这张示意图说明哪个难点}}"><path d="M60 180H790" class="i-line"/><rect x="120" y="150" width="200" height="22" rx="4" class="i-blue"/><rect x="320" y="132" width="70" height="58" rx="5" class="i-gold"/><path d="M470 60q40 30 0 70" class="i-dash"/><rect x="520" y="60" width="22" height="120" rx="4" class="i-blue"/><rect x="496" y="40" width="70" height="40" rx="5" class="i-gold"/><text x="120" y="205" class="i-text">{{情形 1 的标注}}</text><text x="500" y="205" class="i-text">{{情形 2 的标注}}</text><text x="410" y="100" class="i-small">{{中间发生了什么}}</text></svg><figcaption>{{示意图说明；非真实数据}}</figcaption></figure>
+<blockquote class="paper-quote"><span class="original" lang="en">“{{逐字引用的原文句子，不改写}}”</span><span class="gloss">{{中文释义：这句话在主张什么}}</span><cite><a href="{{pdf url}}#page={{p}}" target="_blank" rel="noopener">§{{节号}} · 第 {{p}} 页 ↗</a></cite></blockquote>
+<div class="comparison"><table><thead><tr><th>技术方法</th><th>{{维度}}</th><th>{{维度}}</th><th>局限</th></tr></thead><tbody><tr><td>{{已有方法}}</td><td>{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr><tr class="highlight"><td>{{本文}}</td><td>{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr></tbody></table></div>
+<!-- route contrast: the single biggest difference, then each compared route as a click-to-open panel -->
+<h3 class="block-title" id="approach-contrast">1.1 · 路线对比：本文与其他方向最大的差别</h3>
+<div class="callout green"><p><strong>最大差别（一句话，只讲一个维度）：{{别的路线把 X 当作……；本文把 X 换成……}}</strong>{{这个差别带来什么，又让出了什么}}</p></div>
+<details class="details rival"><summary>{{对比路线 A 的名字}}<small>{{一句话：它与本文差在哪}}</small></summary><div class="details-body"><dl class="kv"><dt>代表工作</dt><dd><a href="{{该工作的论文 url}}" target="_blank" rel="noopener">{{工作名 ↗}}</a>{{，……}}</dd><dt>它怎么做</dt><dd>{{两三句，讲清输入、监督信号、输出}}</dd><dt>与本文的关键差别</dt><dd>{{同一个维度上，它选了什么，本文选了什么}}</dd><dt>它更合适的情形</dt><dd>{{公平地写：什么条件下这条路线反而更好}}</dd><dt>依据</dt><dd><a href="{{pdf url}}#page={{p}}" target="_blank" rel="noopener">{{论文 §Related Work / 基线实验 ↗}}</a>{{；论文没有比较的部分注明"导读补充"}}</dd></dl></div></details>
+<details class="details rival"><summary>{{对比路线 B 的名字}}<small>{{一句话：它与本文差在哪}}</small></summary><div class="details-body"><dl class="kv"><dt>代表工作</dt><dd>{{…}}</dd><dt>它怎么做</dt><dd>{{…}}</dd><dt>与本文的关键差别</dt><dd>{{…}}</dd><dt>它更合适的情形</dt><dd>{{…}}</dd><dt>依据</dt><dd>{{…}}</dd></dl></div></details>
+<p class="source">依据：<a href="{{pdf url}}#page={{p}}" target="_blank" rel="noopener">论文 {{vN}} · §I–II ↗</a></p>
+</section>
+
+<!-- ===== 02..N · method chapters: one mechanism per chapter; intuition → formula → worked number → interaction ===== -->
+<section class="section" id="method"><div class="section-head"><span class="section-no">02</span><h2>{{核心机制：名词短语}}</h2></div>
+<p class="lead">{{本章回答的一个问题}}</p>
+<h3 class="block-title" id="method-formulation">2.1 · {{小节名}}</h3>
+<p class="beginner-explanation"><strong>{{先用一个问题引出公式：怎样判断……？}}</strong>{{直觉解释，再给公式}}</p>
+<p class="formula-reading-key">公式按导读顺序编号；同一变量同色，带虚线下划线的符号可点开查定义。</p>
+<div class="equation formula-display" id="guide-equation-1"><div class="eq-label">{{公式的含义}} · 论文式 ({{n}})</div><div class="formula-row"><span class="formula-balance" aria-hidden="true"></span><div class="math"><span class="variable-term c-green" data-variable-key="example_out">{{y}}</span> = <span class="variable-term" data-variable-key="example_fn">{{f}}</span>(<span class="variable-term c-blue" data-variable-key="example_var">{{x}}<sub>t</sub></span>)</div><span class="formula-number" title="导读公式编号，非论文原编号">(1)</span></div><div class="small">{{逐项读法：每个符号在这条式子里起什么作用}}</div></div>
+<div class="callout"><p><strong>{{代入一组具体数字。}}</strong>{{此前 8 cm，本步 6 cm，于是……}}</p></div>
+
+<!-- slider lab: the reader moves one or two quantities from the formula above and watches the result change -->
+<div class="goal-lab"><div><span class="note-label">可交互示意 · {{这张图画的是什么}}</span><svg id="lab-svg" viewBox="0 0 440 300" role="group" aria-label="{{图示内容}}"><rect width="440" height="300" fill="none"/><g id="lab-target"><rect x="93" y="138" width="154" height="33" rx="5" class="i-ghost"/></g><g id="lab-current"><rect x="93" y="138" width="154" height="33" rx="5" class="i-gold"/></g><g id="lab-lines"></g></svg><p class="data-note">{{按论文的哪个参数计算}}；教学示意，非真实数据。</p></div>
+<div class="goal-controls"><label for="lab-x">{{参数名}} <output id="lab-x-out"></output></label><input id="lab-x" type="range" min="0" max="10" step="0.1" value="3"><div class="goal-readout" aria-live="polite"><span>{{读数名称}}</span><strong id="lab-value"></strong><span id="lab-status"></span></div><p class="small muted">{{提示读者试一个能看出结论的取值}}</p></div></div>
+<h3 class="block-title" id="method-steps">2.2 · {{流程小节}}</h3>
+<!-- playable flow: the core loop of the method, one step at a time. data-show="a b c-d" = visible on those steps -->
+<section class="flow-player" data-steps="4" data-interval="1600" aria-label="{{流程名}}"><div class="flow-head"><div><span class="note-label">{{流程名}} · 可播放示意</span><h4>{{一句话：这个动画演示什么}}</h4></div></div>
+<p class="flow-scope">{{数值为教学示例；演示的是哪一段过程，没有演示什么}}</p>
+<div class="flow-controls"><button class="flow-play" type="button">▶ 播放流程</button><button class="flow-prev" type="button">上一步</button><button class="flow-next" type="button">下一步</button><button class="flow-reset" type="button">回到开始</button></div>
+<nav class="flow-stages" aria-label="阶段"><button type="button" data-go="1"><b>1</b>{{阶段}}</button><button type="button" data-go="2"><b>2</b>{{阶段}}</button><button type="button" data-go="3"><b>3</b>{{阶段}}</button><button type="button" data-go="4"><b>4</b>{{阶段}}</button></nav>
+<div class="flow-layout"><figure class="flow-scene"><svg viewBox="0 0 440 300" role="img" aria-label="{{场景描述}}"><path d="M30 240H410" class="i-line"/><rect x="60" y="212" width="150" height="22" rx="4" class="i-blue"/><g data-show="2-4"><rect x="250" y="90" width="150" height="22" rx="4" class="i-ghost"/><text x="250" y="80" class="i-small">{{目标}}</text></g><g data-show="3 4"><path d="M135 205Q190 120 300 108" class="i-dash s-orange"/></g><g data-show="4" data-lit="4"><circle cx="325" cy="101" r="9" class="f-green"/></g><text x="60" y="262" class="i-small">{{当前}}</text></svg><figcaption><span>{{图例 1}}</span><span>{{图例 2}}</span></figcaption></figure>
+<div><div class="flow-step" data-show="1"><span class="note-label">步骤 1</span><h5>{{这一步发生什么}}</h5><p>{{说明，两三句}}</p></div><div class="flow-step" data-show="2"><span class="note-label">步骤 2</span><h5>{{…}}</h5><p>{{…}}</p></div><div class="flow-step" data-show="3"><span class="note-label">步骤 3</span><h5>{{…}}</h5><p>{{…}}</p></div><div class="flow-step" data-show="4"><span class="note-label">步骤 4</span><h5>{{…}}</h5><p>{{…}}</p></div>
+<div class="flow-status"><div><span>{{状态量 1}}</span><strong data-show="1">{{值}}</strong><strong data-show="2-4">{{值}}</strong></div><div><span>{{状态量 2}}</span><strong data-show="1-3">{{值}}</strong><strong data-show="4">{{值}}</strong></div></div></div></div>
+<label class="flow-seek">演示进度 <input type="range" min="1" max="4" step="1" value="1" aria-label="演示进度"><output></output></label></section>
+<div class="stepper" data-tabs><div class="step-buttons" role="group" aria-label="{{查看流程}}"><button data-tab="step-1" aria-pressed="true"><b>01</b>{{步骤}}</button><button data-tab="step-2"><b>02</b>{{步骤}}</button><button data-tab="step-3"><b>03</b>{{步骤}}</button></div>
+<div class="step-content"><div id="step-1"><span class="note-label">{{类别}}</span><h3>{{步骤标题}}</h3><p>{{说明}}</p><ul><li>{{论文给出的具体数值}}</li></ul><div class="step-code">{{常见误解的澄清}}</div></div><div id="step-2" hidden><span class="note-label">{{类别}}</span><h3>{{…}}</h3><p>{{…}}</p></div><div id="step-3" hidden><span class="note-label">{{类别}}</span><h3>{{…}}</h3><p>{{…}}</p></div></div></div>
+<!-- structure board: the model / algorithm internals as stacked boxes with real sizes -->
+<h3 class="block-title" id="method-structure">2.3 · {{模型内部结构}}</h3>
+<figure class="arch-board"><div class="arch-board-head"><div><span class="note-label">{{STRUCTURE}} · 根据论文与官方实现重绘</span><h3>{{一次前向计算经过哪些模块}}</h3></div><span class="arch-chip">{{一句标注}}</span></div>
+<div class="arch-observation"><strong>{{输入：名称 · 维数}}</strong><span>{{预处理}}</span></div><div class="arch-down" aria-hidden="true">↓</div>
+<div class="arch-memory-row"><div class="arch-memory"><span class="note-label">{{上一步留下的状态}}</span><strong>{{h<sub>t−1</sub>}}</strong><p>{{尺寸}}</p></div><div class="arch-forward" aria-hidden="true">→</div><div class="arch-lstm"><span class="note-label">{{核心模块}}</span><strong>{{名称 · 尺寸}}</strong><p>{{它做什么}}</p></div><div class="arch-forward" aria-hidden="true">→</div><div class="arch-memory"><span class="note-label">{{留给下一步}}</span><strong>{{h<sub>t</sub>}}</strong><p>{{何时重置}}</p></div></div>
+<div class="arch-down" aria-hidden="true">↓ {{这一步的输出 · 维数}}</div>
+<div class="arch-norm"><strong>{{归一化 / 中间层}}</strong><span>{{它做什么}}</span></div><div class="arch-down" aria-hidden="true">↓</div>
+<div class="arch-mlp"><div class="arch-mlp-caption"><strong>{{多层结构}}</strong><span>{{每层是什么}}</span></div><div class="arch-layer-chain"><span>{{1024}}</span><b aria-hidden="true">→</b><span>{{512}}</span><b aria-hidden="true">→</b><span>{{512}}</span></div></div>
+<div class="arch-down" aria-hidden="true">↓</div><div class="arch-head"><strong>{{输出头 · 尺寸}}</strong><span>{{输出的含义}}</span></div><div class="arch-down" aria-hidden="true">↓</div>
+<div class="arch-actions"><div><span class="note-label">{{输出分量 1 · 维数}}</span><strong>{{名称}}</strong><p>{{后处理}}</p></div><div><span class="note-label">{{输出分量 2 · 维数}}</span><strong>{{名称}}</strong><p>{{后处理}}</p></div></div>
+<figcaption>{{哪些尺寸来自论文哪张表，哪些来自代码}}</figcaption></figure>
+<p>数据接口用色块表示，同一种数据全文同色：</p><div class="tokens"><span class="token t-blue"><b>{{数据名}}</b><small>{{形状 / 频率}}</small></span><span class="token"><b>{{数据名}}</b><small>{{…}}</small></span><span class="token t-orange"><b>{{数据名}}</b><small>{{…}}</small></span></div>
+<div class="state-flow"><div class="state"><strong>{{状态 1}}</strong><small>{{…}}</small></div><div class="arrow">→</div><div class="state"><strong>{{状态 2}}</strong><small>{{…}}</small></div><div class="arrow">→</div><div class="state recovery"><strong>{{状态 3}}</strong><small>{{…}}</small></div></div>
+<details class="details"><summary>{{次要但值得保留的细节：超参数表 / 推导 / 实现依据}}</summary><div class="details-body"><div class="comparison"><table><thead><tr><th>配置</th><th>论文值</th><th>作用</th></tr></thead><tbody><tr><td>{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr></tbody></table></div></div></details>
+<p class="source">依据：<a href="{{pdf url}}#page={{p}}" target="_blank" rel="noopener">论文 {{vN}} · §{{节号}}；附录 {{X}} ↗</a></p>
+</section>
+
+<!-- ===== demos: official videos, loaded only on click ===== -->
+<section class="section" id="demos"><div class="section-head"><span class="section-no">03</span><h2>真实演示：{{看什么}}</h2></div>
+<p class="lead">{{看视频时该留意什么；哪些能力视频没有验证}}</p>
+<div class="branch-buttons" role="group" aria-label="选择演示" data-video-for="demo-video"><button data-src="{{https://…/a.mp4}}" data-title="{{片段 A 标题}}" data-note="{{看点 A}}" aria-pressed="true">{{A}}</button><button data-src="{{https://…/b.mp4}}" data-title="{{片段 B 标题}}" data-note="{{看点 B}}" aria-pressed="false">{{B}}</button></div>
+<div class="video-shell unloaded" id="demo-video"><div class="video-placeholder"><span class="eyebrow">OFFICIAL DEMONSTRATION</span><b>{{片段 A 标题}}</b><span class="small">点击下方按钮加载官方视频 · 需要联网</span></div><video data-src="{{https://…/a.mp4}}" controls playsinline preload="none" aria-label="{{官方演示}}"></video><div class="video-info"><h4 class="video-title">{{片段 A 标题}}</h4><p class="video-note">{{看点 A}}</p><div class="controls"><button class="video-start">加载并播放官方视频</button><a class="video-direct" href="{{https://…/a.mp4}}" target="_blank" rel="noopener">单独打开视频 ↗</a></div><p class="source">视频来自 <a href="{{project url}}" target="_blank" rel="noopener">官方项目页</a>。</p><p class="small muted video-status" aria-live="polite"></p></div></div>
+<div class="grid-2"><article class="card"><h3>{{另一段素材}}</h3><p>{{它展示什么}}</p><a href="{{url}}" target="_blank" rel="noopener">观看 ↗</a></article><article class="card"><h3>{{交互演示 / 代码}}</h3><p>{{…}}</p><a href="{{url}}" target="_blank" rel="noopener">打开 ↗</a></article></div>
+</section>
+
+<!-- ===== experiments: metric definition first, then results, baselines, ablations ===== -->
+<section class="section" id="experiments"><div class="section-head"><span class="section-no">04</span><h2>实验评估：{{指标、基线比较与消融}}</h2></div>
+<p class="lead">{{评测规模：A × B × C，共 N 次}}</p>
+<div class="equation formula-display" id="guide-equation-2"><div class="eq-label">{{指标名}} · 论文评估指标</div><div class="formula-row"><span class="formula-balance" aria-hidden="true"></span><div class="math"><span class="c-green">{{指标}}</span> = <span class="c-blue">{{分子}}</span> / <span class="c-gold">{{分母}}</span> × 100%</div><span class="formula-number" title="导读公式编号，非论文原编号">(2)</span></div><div class="small">{{判定标准；这个指标没有衡量什么}}</div></div>
+<h3 class="block-title" id="experiment-main">4.1 · {{主结果}}</h3>
+<div class="compact-exp-grid"><article class="card"><span class="note-label">本导读据 TABLE {{N}} 汇总</span><h3>{{图表标题}}</h3><div class="bar-chart"><div class="bar-row"><span>{{类别}}</span><div class="bar-track"><div class="bar-fill" style="--value:89.3%"></div></div><output>89.3%</output></div><div class="bar-row"><span>{{类别}}</span><div class="bar-track"><div class="bar-fill" style="--value:61.0%"></div></div><output>61.0%</output></div></div></article><article class="card"><h3>{{怎样读这组数}}</h3><p>{{最好 / 最差来自哪里；方差多大}}</p></article></div>
+<!-- per-run dot chart: shows spread, not only the mean. --x is the value as a percentage of the track -->
+<article class="card"><span class="note-label">本导读据 TABLE {{N}} 绘制 · 每个点是一次测试</span><h3>{{同一条件下重复测试的离散程度}}</h3><div class="dot-chart"><div class="dot-row"><span>{{条件}}</span><div class="dot-track"><i style="--x:100%"></i><i style="--x:77.5%"></i><i style="--x:33.3%"></i><i class="mean" style="--x:84.4%"></i></div><output>84.4%</output></div><div class="dot-row"><span>{{条件}}</span><div class="dot-track"><i style="--x:20.9%"></i><i style="--x:72.1%"></i><i class="mean" style="--x:55.8%"></i></div><output>55.8%</output></div></div></article>
+<!-- several paper figures side by side, each zoomable -->
+<div class="figure-strip"><figure class="plain-figure"><button class="figure-button" type="button" data-zoom aria-label="放大图 {{N}}"><img loading="lazy" decoding="async" src="figs/fig{{N}}.jpg" alt="论文图 {{N}}：{{读图结论}}"></button><figcaption><span class="figure-kicker">PAPER FIGURE {{N}}</span><br><strong>{{读图结论}}</strong> <a href="{{pdf url}}#page={{p}}" target="_blank" rel="noopener">原文 ↗</a></figcaption></figure></div>
+<details class="details"><summary>原始数据：{{N 组 × M 次（单位：%）}}</summary><div class="details-body"><div class="comparison full-data"><table><thead><tr><th>{{条件}}</th><th>R1</th><th>R2</th><th>平均</th></tr></thead><tbody><tr><td>{{…}}</td><td>{{…}}</td><td>{{…}}</td><td>{{…}}</td></tr></tbody></table></div></div></details>
+<p class="source">依据：<a href="{{pdf url}}#page={{p}}" target="_blank" rel="noopener">论文 {{vN}} · §{{节号}}；Table {{N}} ↗</a></p>
+</section>
+
+<!-- ===== limits: what the paper states vs what the guide infers ===== -->
+<section class="section" id="limits"><div class="section-head"><span class="section-no">05</span><h2>系统局限与研究方向</h2></div>
+<p class="lead">{{哪些是论文自述的限制，哪些是导读的推断}}</p>
+<div class="grid-2"><article class="card"><span class="note-label">论文自述</span><h3>{{限制}}</h3><p>{{…}}</p></article><article class="card"><span class="note-label">导读补充</span><h3>{{尚未验证的能力}}</h3><p>{{…}}</p></article></div>
+<!-- failure cases drawn as before/after, or a breakdown bar -->
+<div class="state-flow"><div class="state"><strong>{{正常情形}}</strong><small>{{…}}</small></div><div class="arrow">→</div><div class="state error"><strong>{{出问题的环节}}</strong><small>{{…}}</small></div><div class="arrow">→</div><div class="state"><strong>{{后果}}</strong><small>{{…}}</small></div></div>
+<div class="callout red"><p><strong>{{不要从结果里读出的结论。}}</strong>{{为什么}}</p></div>
+<p class="source">依据：<a href="{{pdf url}}#page={{p}}" target="_blank" rel="noopener">论文 {{vN}} · §{{限制章节}} ↗</a></p>
+</section>
+
+<!-- ===== rethink: the guide's own critical reading. Everything here is inference and is labelled as such ===== -->
+<section class="section" id="rethink"><div class="section-head"><span class="section-no">06</span><h2>方法再思考：盲点、另起炉灶与迁移</h2></div>
+<p class="lead">本章全部是<strong>导读补充</strong>：论文没有这样说，以下是沿着它的背景和目标做的推断，每条都写明依据和怎样验证。</p>
+<h3 class="block-title" id="rethink-blindspots">6.1 · 这条路线可能没考虑到的地方</h3>
+<div class="grid-2"><article class="card"><span class="note-label">盲点 · 导读推断</span><h3>{{一个隐含假设或没覆盖的情形}}</h3><dl class="kv"><dt>方法默认了什么</dt><dd>{{指出具体设计：哪条公式、哪个输入、哪个评测口径}}</dd><dt>何时不成立</dt><dd>{{具体场景}}</dd><dt>论文里的线索</dt><dd>{{支持这个判断的数据或原话}} <a href="{{pdf url}}#page={{p}}" target="_blank" rel="noopener">{{位置 ↗}}</a></dd><dt>怎样验证</dt><dd>{{一个能证伪它的小实验}}</dd></dl></article><article class="card"><span class="note-label">盲点 · 导读推断</span><h3>{{…}}</h3><dl class="kv"><dt>方法默认了什么</dt><dd>{{…}}</dd><dt>何时不成立</dt><dd>{{…}}</dd><dt>论文里的线索</dt><dd>{{…}}</dd><dt>怎样验证</dt><dd>{{…}}</dd></dl></article></div>
+<h3 class="block-title" id="rethink-alternatives">6.2 · 只看背景和目标，不看它的方法：还能怎么做</h3>
+<p class="beginner-explanation"><strong>同一个问题，重新出发。</strong>{{用两句话复述背景与目标，不带作者的解法}}</p>
+<!-- side-by-side sketch: the paper's route versus each alternative, same layout so the difference is visible -->
+<figure class="illus"><svg viewBox="0 0 850 250" role="img" aria-label="{{本文路线与替代方案的结构对比}}"><text x="20" y="28" class="i-strong">{{本文}}</text><rect x="20" y="40" width="150" height="52" rx="8" class="i-blue"/><rect x="230" y="40" width="150" height="52" rx="8" class="i-green"/><rect x="440" y="40" width="150" height="52" rx="8" class="i-green"/><path d="M170 66H228M380 66H438" class="i-line i-arrow"/><text x="34" y="71" class="i-text">{{输入}}</text><text x="244" y="71" class="i-text">{{模块}}</text><text x="454" y="71" class="i-text">{{输出}}</text><text x="20" y="150" class="i-strong">{{替代方案 A}}</text><rect x="20" y="162" width="150" height="52" rx="8" class="i-blue"/><rect x="230" y="162" width="150" height="52" rx="8" class="i-red"/><rect x="440" y="162" width="150" height="52" rx="8" class="i-green"/><path d="M170 188H228M380 188H438" class="i-line"/><text x="34" y="193" class="i-text">{{输入}}</text><text x="244" y="193" class="i-text">{{换掉的模块}}</text><text x="454" y="193" class="i-text">{{输出}}</text><text x="620" y="193" class="i-small">{{红色 = 与本文不同的部分}}</text></svg><figcaption>结构对比示意：只画出与本文不同的环节。导读设想，未经实验。</figcaption></figure>
+<div class="grid-2"><article class="card"><span class="note-label">替代方案 A · 导读设想</span><h3>{{方案名}}</h3><dl class="kv"><dt>思路</dt><dd>{{做法，具体到输入、训练信号、输出}}</dd><dt>可能胜出的理由</dt><dd>{{它补上了本文哪个弱点；有无已发表工作佐证}}</dd><dt>风险</dt><dd>{{它自己会在哪里失败}}</dd><dt>最小验证实验</dt><dd>{{最便宜的一步，以及用哪个指标与本文比}}</dd></dl></article><article class="card"><span class="note-label">替代方案 B · 导读设想</span><h3>{{…}}</h3><dl class="kv"><dt>思路</dt><dd>{{…}}</dd><dt>可能胜出的理由</dt><dd>{{…}}</dd><dt>风险</dt><dd>{{…}}</dd><dt>最小验证实验</dt><dd>{{…}}</dd></dl></article></div>
+<h3 class="block-title" id="rethink-transfer">6.3 · 这个方法能迁移到哪里</h3>
+<div class="grid-2"><article class="card"><span class="note-label">迁移场景 · 导读设想</span><h3>{{另一个亟待解决的目的或场景}}</h3><dl class="kv"><dt>为什么对口</dt><dd>{{该场景的痛点与本文解决的问题在结构上哪里相同}}</dd><dt>可以原样搬的</dt><dd>{{…}}</dd><dt>必须改的</dt><dd>{{…}}</dd><dt>可能搬不动的</dt><dd>{{…}}</dd></dl></article></div>
+<p class="source">本章为导读补充；引用的事实依据：<a href="{{pdf url}}#page={{p}}" target="_blank" rel="noopener">论文 {{vN}} · §{{节号}} ↗</a></p>
+</section>
+
+<!-- ===== reading index: question → where in the paper ===== -->
+<section class="section" id="reading"><div class="section-head"><span class="section-no">07</span><h2>原文阅读索引与参考资料</h2></div>
+<h3 class="block-title" id="reading-index">7.1 · 按问题查原文</h3>
+<ul class="reading-path"><li><a href="{{pdf url}}#page={{p}}" target="_blank" rel="noopener">{{Figure N · 主题}}</a><span>{{读这一处能回答的问题}}</span></li><li><a href="{{pdf url}}#page={{p}}" target="_blank" rel="noopener">{{§X · 主题}}</a><span>{{…}}</span></li></ul>
+<h3 class="block-title" id="reading-sources">7.2 · 论文与素材来源</h3>
+<ol class="refs"><li>{{作者}}. <em>{{Title}}.</em> {{机构, 年份}}。<a href="{{abs url}}" target="_blank" rel="noopener">论文记录</a> · <a href="{{pdf url}}" target="_blank" rel="noopener">PDF {{vN}}</a>。本导读按 PDF {{vN}} 的页码与章节编号引用。</li><li><a href="{{project url}}" target="_blank" rel="noopener">官方项目页</a>：{{有哪些素材}}。所有原图与视频版权归原作者；本页的中文说明、流程重绘与教学交互另行编写，非官方翻译。</li><li><a href="{{code url}}" target="_blank" rel="noopener">官方代码</a>：实现核查固定至 <code>{{commit}}</code>。</li></ol>
+<div class="callout green"><p><strong>离线阅读与分享：</strong>正文、公式、数据、论文原图和教学交互都包含在这个 HTML 文件内，可单独分享。官方视频与外部链接需要联网；视频只在点击加载后请求。</p></div>
+<details class="details"><summary>论文引用格式（BibTeX）</summary><div class="details-body"><pre class="step-code">{{bibtex}}</pre></div></details><a class="back-top" href="#top">返回页首 ↑</a>
+</section>
+</main></div>
+
+<footer class="footer"><p class="citation">基于 {{短名}} {{arXiv vN}} 的中文阅读指南 · 整理日期：{{YYYY-MM-DD}}。原图与实测数据来自论文，教学示意与汇总计算均已单独标明。</p><span>{{ENGLISH TAGLINE · IN CAPS}}</span></footer>
+</div>
+
+<button type="button" class="reading-fab" id="reading-map-toggle" aria-controls="reading-map-panel" aria-expanded="false" aria-label="展开阅读目录" title="展开阅读目录 · 可拖动移动" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><g fill="currentColor"><circle cx="4" cy="6" r="1.2"/><circle cx="4" cy="12" r="1.2"/><circle cx="4" cy="18" r="1.2"/></g></svg><span>目录</span></button>
+<div class="theme-switch" role="group" aria-label="页面配色"><span>配色</span><button class="theme-option" data-theme="light" aria-pressed="true">☼ 日间</button><button class="theme-option" data-theme="dark" aria-pressed="false">☾ 夜间</button></div>
+<dialog class="figure-dialog" id="figure-dialog"><div class="dialog-head"><strong id="dialog-title">论文原图</strong><button class="small-btn" id="close-dialog">关闭 ×</button></div><img id="dialog-image" alt=""><p>按 Esc 或点击关闭返回正文。</p></dialog>
+<aside id="variable-help" class="variable-help" role="tooltip" hidden aria-labelledby="variable-help-title"><header class="vh-head"><div><span id="variable-help-symbol" class="vh-symbol"></span><strong id="variable-help-title"></strong></div><button type="button" class="vh-close" aria-label="关闭变量解释" hidden>×</button></header><div class="vh-content"><div class="vh-route" hidden><div><small>从这里来</small><b class="vh-from"></b></div><span class="vh-direction" aria-hidden="true">→</span><div><small>传到这里</small><b class="vh-to"></b></div></div><section><h4>定义</h4><p id="variable-help-definition"></p></section><section><h4>来源</h4><p id="variable-help-origin"></p></section><section><h4>下游用途</h4><p id="variable-help-destination"></p></section><p id="variable-help-note" class="vh-note"></p></div><footer class="vh-footer">点按变量可固定这张卡片 · Esc 关闭</footer></aside>
+
+<!-- every symbol / key term used in the page. tone: green | blue | purple | amber. url is optional (paper page, cited work, docs). -->
+<script id="variable-glossary" type="application/json">{
+ "example_var": {"symbol": "{{x_t}}", "name": "{{变量的中文名}}", "definition": "{{它是什么：类型、维数、单位}}", "origin": "{{谁产生它}}", "destination": "{{谁消费它}}", "note": "{{最容易混淆的一点}}", "tone": "blue", "url": "{{pdf url}}#page={{p}}", "urlLabel": "{{论文 §X}}"},
+ "example_out": {"symbol": "{{y}}", "name": "{{…}}", "definition": "{{…}}", "origin": "{{…}}", "destination": "{{…}}", "note": "{{…}}", "tone": "green"},
+ "example_fn": {"symbol": "{{f}}", "name": "{{…}}", "definition": "{{…}}", "origin": "{{…}}", "destination": "{{…}}", "note": "{{…}}", "tone": "purple"}
+}</script>
+<!-- one entry per <g class="sys-route" data-pipeline-edge="…">. source / target are data-pipeline-node values. -->
+<script id="pipeline-edge-data" type="application/json">{
+ "input-model": {"tone": "blue", "source": "input", "target": "model", "sourceName": "{{起点节点名}}", "targetName": "{{终点节点名}}", "symbol": "{{x}}", "name": "{{这条线传递什么}}", "definition": "{{内容与格式}}", "origin": "{{怎样产生}}", "destination": "{{接收端拿它做什么}}", "note": "{{这一步还没有做什么}}"}
+}</script>
+<!--GUIDE_JS-->
+<script>/* paper-specific interactions only (slider labs, data filters). Keep each one small and labelled 教学示意. */</script>
+</body></html>

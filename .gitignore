@@ -1,0 +1,4 @@
+# the full exemplar guide stays local: it is someone's finished guide, not part of the skill
+reference/exemplar.stripped.html
+__pycache__/
+.DS_Store
