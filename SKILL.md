@@ -10,7 +10,7 @@ description: >
 # 论文导读（paper-guide）
 
 输入：一篇论文（本地 PDF，或 arXiv 链接）+ project 主页 URL。
-输出：当前工作目录下的 `<slug>_paper_guide.html`，单文件，图片内嵌，视频按需联网加载。
+输出：当前工作目录下的 `<slug>_paper_guide.html`，单文件，图片内嵌，视频按需联网加载；做完后自动归档到文献库并同步 GitHub（第 6 步）。
 
 设计系统、交互脚本和骨架取自一份 SimToolReal 导读范本（下文的"范本"都指它），已经抽出来放在本目录，不要从零写样式或脚本：
 
@@ -61,7 +61,31 @@ description: >
 
 5. **在浏览器里实测**：把成品复制到临时预览目录，用 `scripts/serve.py <目录> 8732` 起服务（经 preview 工具启动；预览进程可能读不了 `~/Documents` 这类受系统保护的目录，所以目录要放在临时目录下）。逐项确认：点一个公式符号弹出解释卡、点流程图连线高亮、原图能放大、视频点击后才加载并能播放、目录按钮能展开、夜间配色、手机宽度不横向溢出、控制台无报错。
 
-6. **交付**：给出文件路径；说明哪些内容没有核实、哪些 `warn` 保留及原因。
+6. **归档到文献库**（第 4、5 步通过后直接做，不用再问用户）
+
+   文献库是 `$PAPER_LIBRARY`，没设置时是 `~/Documents/paper-library`。先确认它在：
+   ```bash
+   L="${PAPER_LIBRARY:-$HOME/Documents/paper-library}"; test -f "$L/reader/paper_import.py" && echo found
+   ```
+   没有输出 `found` 就跳过这一步，在交付时说明"没有找到文献库，未归档"。
+
+   找到了，先写 `work/meta.json`（目录卡片用）：
+   ```json
+   {"slug": "simtoolreal", "year": 2026, "title": "论文英文原题", "title_zh": "导读的中文标题", "summary": "一两句：方法做什么、得到什么", "tags": ["不超过 8 个"]}
+   ```
+   - `slug`：论文短名，只用小写字母、数字和连字符。`year`：论文发表年份。归档目录是 `<year>-<slug>`。
+   - `$L/<year>-<slug>` 已存在时，打开它的 `index.html` 看是不是同一篇论文：是，就在下面的命令末尾加 `--update`；不是，换一个 `slug`。
+
+   然后归档：
+   ```bash
+   python3 "$L/reader/paper_import.py" --root "$L" --add-guide <slug>_paper_guide.html --meta work/meta.json
+   ```
+   - 这条命令会检查页面、复制导读、更新文献库目录，只提交这篇导读和目录，并推送到文献库的 `origin`。不要在文献库里手工执行 git，也不要把论文 PDF 一起归档。
+   - 退出码 0：归档和 GitHub 同步都完成，输出里有归档路径和提交号。
+   - 输出"GitHub 同步未完成"：导读已经归档在本机，只是没推上去。不要重新生成导读；把原话告诉用户，之后加 `--update` 重跑同一条命令即可补上同步。
+   - 其他报错：按提示修正（多半是 `meta.json` 字段或页面里的本地链接），再跑一次。
+
+7. **交付**：给出导读文件路径、文献库里的归档路径、GitHub 是否已同步；说明哪些内容没有核实、哪些 `warn` 保留及原因。
 
 ## 内容规则
 

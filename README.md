@@ -59,6 +59,13 @@ pip install pymupdf
 3. **写草稿**：从 `assets/template.html` 出发，按 `reference/components.md` 的组件写。
 4. **构建并检查**：内联样式、脚本和图片成单文件，同时跑下面的检查。
 5. **浏览器实测**：解释卡、流程图、动画、视频、暗色、窄屏逐项确认。
+6. **归档到文献库**（可选，见下）：有文献库就自动归档并同步 GitHub。
+
+### 自动归档到文献库
+
+如果本机有 [paper-library](https://github.com/Nat-J/paper-library)（默认在 `~/Documents/paper-library`，可用环境变量 `PAPER_LIBRARY` 指到别处），导读做完后会自动调用它的归档命令：复制导读、更新文献目录、提交并推送到文献库的 `origin`。没有文献库时这一步自动跳过，只在当前目录留下 HTML。
+
+归档只包含导读这一个 HTML，不含论文 PDF。导读里嵌有论文原图，文献库是公开仓库时这些图也随之公开。
 
 ### 构建时的检查
 
