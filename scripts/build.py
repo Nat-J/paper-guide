@@ -36,7 +36,34 @@ def build(src):
         with open(full, 'rb') as f:
             return f'{m.group(1)}data:{mime};base64,{base64.b64encode(f.read()).decode()}{m.group(3)}'
 
-    return re.sub(r'(<img\b[^>]*?\bsrc=")([^"]+)(")', inline, html)
+    html = re.sub(r'(<img\b[^>]*?\bsrc=")([^"]+)(")', inline, html)
+    return re.sub(r'<section class="flow-player".*?</section>', lambda m: first_step(m.group(0)), html, flags=re.S)
+
+
+def first_step(flow):
+    """Write step 1 into the markup, so a viewer that blocks scripts shows one clean frame
+    instead of every step at once. guide.js sets the same state when it runs."""
+    in_svg = [False]
+
+    def mark(m):
+        tag = m.group(0)
+        if tag.startswith('</svg'):
+            in_svg[0] = False
+        elif tag.startswith('<svg'):
+            in_svg[0] = True
+        elif 'data-show="' in tag and not steps(re.search(r'data-show="([^"]*)"', tag).group(1), 1):
+            if not in_svg[0]:
+                return tag if re.search(r'\shidden[\s>=]', tag) else tag[:-1] + ' hidden>'
+            if 'class="' in tag:
+                return tag if 'is-off' in tag else tag.replace('class="', 'class="is-off ', 1)
+            return tag[:-2].rstrip() + ' class="is-off"/>' if tag.endswith('/>') else tag[:-1] + ' class="is-off">'
+        return tag
+
+    flow = re.sub(r'<svg\b[^>]*>|</svg>|<[a-zA-Z][^>]*>', mark, flow)
+    if 'aria-current' not in flow:
+        flow = flow.replace('data-go="1"', 'data-go="1" aria-current="step"', 1)
+    total = re.search(r'data-steps="(\d+)"', flow)
+    return flow.replace('<output></output>', f'<output>1 / {total.group(1)}</output>', 1) if total else flow
 
 
 VOID = {'br', 'img', 'input', 'hr', 'meta', 'link', 'source', 'col', 'wbr', 'path', 'rect', 'circle', 'line',
